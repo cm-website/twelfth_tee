@@ -1,702 +1,628 @@
 <!DOCTYPE html>
-<!--[if IE 8]>
-<html lang="en" class="ie8"> <![endif]-->
-<!--[if !IE]><!-->
-<html lang="en"> <!--<![endif]-->
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Twelfth_Tee</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="description" content="Twelfth_Tee">
-    <meta name="author" content="codeecstasy">
-    <link rel="shortcut icon" href="images/favicon.png"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelfth Tee — Playing Today, Leading Tomorrow</title>
+<meta name="description" content="Twelfth Tee introduces and cultivates a love of golf in young children through beginner-friendly programs that build skill, character, and connection to nature.">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7FAF5;
+    --surface:#FFFFFF;
+    --text:#16261E;
+    --muted:#5B6B60;
+    --primary:#1B4332;
+    --primary-2:#2D6A4F;
+    --secondary:#52796F;
+    --accent:#D4A017;
+    --donate:#E8871E;
+    --border:rgba(27,67,50,0.12);
+    --shadow:0 20px 45px -20px rgba(16,36,26,0.35);
+    --radius:22px;
+    --heading-font:'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --body-font:'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body-font);
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--heading-font); line-height:1.15; margin:0 0 .5em;}
+  p{margin:0 0 1em; color:var(--muted);}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  section{padding:96px 0;}
+  .eyebrow{
+    display:inline-block; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    font-size:.78rem; color:var(--primary-2); background:rgba(45,106,79,0.1);
+    padding:6px 14px; border-radius:999px; margin-bottom:16px;
+  }
+  .section-head{max-width:680px; margin:0 auto 56px; text-align:center;}
+  .section-head h2{font-size:clamp(1.8rem,3vw,2.5rem); color:var(--primary);}
 
-    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
-    <!--[if lt IE 9]>
-    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--body-font); font-weight:600;
+    padding:14px 28px; border-radius:999px; border:2px solid transparent; cursor:pointer;
+    font-size:1rem; transition:transform .2s ease, box-shadow .2s ease, background .2s ease; text-decoration:none;
+  }
+  .btn:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn-ghost{background:rgba(255,255,255,0.15); color:#fff; border-color:rgba(255,255,255,0.6); backdrop-filter:blur(6px);}
+  .btn-ghost:hover{background:rgba(255,255,255,0.3); transform:translateY(-2px);}
+  .btn-donate{background:var(--donate); color:#fff; box-shadow:0 10px 25px -8px rgba(232,135,30,0.6);}
+  .btn-donate:hover{transform:translateY(-2px); box-shadow:0 14px 30px -8px rgba(232,135,30,0.75);}
 
-    <!-- The styles -->
-    <link rel="stylesheet" href="css/bootstrap.min.css"/>
-    <link href="css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="css/animate.css" rel="stylesheet" type="text/css">
-    <link href="css/owl.carousel.css" rel="stylesheet" type="text/css">
-    <link href="css/venobox.css" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="css/styles.css"/>
+  /* Nav */
+  .site-nav{
+    position:sticky; top:0; z-index:100; padding:14px 0;
+    background:rgba(247,250,245,0.75); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--heading-font); font-weight:700; font-size:1.15rem; color:var(--primary); text-decoration:none;}
+  .brand-mark{width:38px; height:38px; border-radius:50%; overflow:hidden; flex:0 0 auto; background:var(--primary);}
+  .brand-mark img{width:100%; height:100%; object-fit:cover;}
+  .nav-links{display:flex; align-items:center; gap:32px; list-style:none; margin:0; padding:0;}
+  .nav-links a:not(.btn){text-decoration:none; font-weight:500; color:var(--text); position:relative; padding:4px 0;}
+  .nav-links a:not(.btn)::after{content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--accent); transition:width .2s ease;}
+  .nav-links a:not(.btn):hover::after{width:100%;}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{display:block; width:24px; height:2px; background:var(--primary); margin:5px 0; transition:.2s;}
+
+  /* Hero */
+  .hero{
+    position:relative; min-height:88vh; display:flex; align-items:center; color:#fff; overflow:hidden;
+  }
+  .hero-bg{position:absolute; inset:0; background:linear-gradient(160deg, rgba(20,45,33,0.88), rgba(27,67,50,0.65)), url('images/slider.jpg') center/cover no-repeat;}
+  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; width:100%;}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem); margin-bottom:20px;}
+  .hero p.lead{color:rgba(255,255,255,0.88); font-size:1.15rem; max-width:520px;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-top:32px;}
+  .hero-art{display:flex; justify-content:center;}
+
+  /* Stats */
+  .stats-strip{background:var(--primary); color:#fff; padding:56px 0;}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;}
+  .stat h3{font-size:clamp(1.8rem,3vw,2.4rem); color:var(--accent); margin-bottom:4px;}
+  .stat p{color:rgba(255,255,255,0.8); margin:0; font-size:.95rem;}
+
+  /* Cards / glass */
+  .glass-card{
+    background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+  }
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  .evolution-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);}
+  .evolution-img img{aspect-ratio:1/1; object-fit:cover; object-position:top center;}
+
+  /* Programs */
+  .programs-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .program-card{border-radius:var(--radius); overflow:hidden; background:var(--surface); box-shadow:var(--shadow); transition:transform .25s ease;}
+  .program-card:hover{transform:translateY(-6px);}
+  .program-card figure{margin:0; height:200px; overflow:hidden;}
+  .program-card img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease;}
+  .program-card:hover img{transform:scale(1.06);}
+  .program-body{padding:24px;}
+  .program-body h3{font-size:1.15rem; color:var(--primary);}
+
+  /* Impact / get involved */
+  .impact-bg{background:var(--surface);}
+  .impact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .impact-card{padding:28px 22px; border-radius:18px; background:rgba(45,106,79,0.06); text-align:left;}
+  .impact-card svg{width:34px; height:34px; color:var(--primary-2); margin-bottom:14px;}
+  .impact-card h4{font-size:1.02rem; margin-bottom:6px; color:var(--text);}
+  .impact-card p{font-size:.92rem; margin:0;}
+
+  /* Founder */
+  .founder-wrap{display:grid; grid-template-columns:0.8fr 1.2fr; gap:48px; align-items:center;}
+  .founder-photo{width:100%; aspect-ratio:1/1; border-radius:28px; overflow:hidden; box-shadow:var(--shadow); background:linear-gradient(160deg, var(--primary), var(--secondary));}
+  .founder-photo img{width:100%; height:100%; object-fit:cover;}
+  .founder-photo svg{width:100%; height:100%;}
+  .founder-role{color:var(--accent); font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:.85rem;}
+
+  /* Contact */
+  .contact-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px;}
+  .contact-info-list{list-style:none; padding:0; margin:24px 0 0;}
+  .contact-info-list li{display:flex; gap:12px; align-items:center; margin-bottom:16px; color:var(--muted);}
+  .contact-info-list svg{width:20px; height:20px; color:var(--primary-2); flex:0 0 auto;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field label{display:block; font-weight:600; font-size:.9rem; margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%; padding:13px 16px; border-radius:14px; border:1px solid var(--border);
+    font-family:var(--body-font); font-size:1rem; background:#fff; color:var(--text);
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid var(--primary-2); outline-offset:1px;}
+  .field textarea{min-height:120px; resize:vertical;}
+  .form-note{font-size:.82rem; color:var(--muted);}
+
+  /* Donate */
+  .donate-section{background:linear-gradient(160deg, var(--primary), #0f2a1f); color:#fff;}
+  .donate-section .section-head h2{color:#fff;}
+  .donate-section .section-head p{color:rgba(255,255,255,0.8);}
+  .donate-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; align-items:center;}
+  .amount-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:20px;}
+  .amount-btn{
+    padding:16px; border-radius:14px; border:2px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.08);
+    color:#fff; font-family:var(--heading-font); font-weight:700; font-size:1.1rem; cursor:pointer; transition:.2s;
+  }
+  .amount-btn:hover{border-color:var(--accent);}
+  .amount-btn.selected{background:var(--accent); border-color:var(--accent); color:#16261E;}
+  .custom-amount{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.3); border-radius:14px; padding:12px 16px; margin-bottom:24px;}
+  .custom-amount input{flex:1; background:none; border:none; color:#fff; font-size:1.05rem; font-family:var(--body-font);}
+  .custom-amount input::placeholder{color:rgba(255,255,255,0.6);}
+  .custom-amount input:focus{outline:none;}
+
+  /* Toast / modal */
+  .toast{
+    position:fixed; bottom:28px; right:28px; background:var(--primary); color:#fff; padding:16px 22px;
+    border-radius:14px; box-shadow:var(--shadow); z-index:1000; opacity:0; transform:translateY(16px);
+    transition:opacity .3s ease, transform .3s ease; pointer-events:none; max-width:320px;
+  }
+  .toast.show{opacity:1; transform:translateY(0);}
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(16,36,26,0.55); display:flex; align-items:center; justify-content:center;
+    z-index:1001; opacity:0; pointer-events:none; transition:opacity .25s ease; padding:24px;
+  }
+  .modal-overlay.show{opacity:1; pointer-events:auto;}
+  .modal-card{background:#fff; border-radius:22px; padding:36px; max-width:420px; text-align:center; transform:scale(.92); transition:transform .25s ease;}
+  .modal-overlay.show .modal-card{transform:scale(1);}
+  .modal-card svg{width:52px; height:52px; color:var(--donate); margin-bottom:16px;}
+  .modal-card h3{color:var(--primary);}
+  .modal-close{margin-top:20px;}
+
+  /* Footer */
+  footer{background:#0f2a1f; color:rgba(255,255,255,0.75); padding:56px 0 28px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px; margin-bottom:32px;}
+  .footer-brand{display:flex; align-items:center; gap:10px; color:#fff; font-family:var(--heading-font); font-weight:700; font-size:1.2rem;}
+  .footer-brand-mark{width:36px; height:36px; border-radius:50%; overflow:hidden;}
+  .footer-brand-mark img{width:100%; height:100%; object-fit:cover;}
+  footer nav ul{list-style:none; display:flex; gap:24px; padding:0; margin:0; flex-wrap:wrap;}
+  footer nav a{text-decoration:none; color:rgba(255,255,255,0.75);}
+  footer nav a:hover{color:var(--accent);}
+  .footer-email a{color:var(--accent); text-decoration:none; font-weight:600;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.12); padding-top:20px; font-size:.85rem; text-align:center; color:rgba(255,255,255,0.55);}
+
+  /* Animations */
+  [data-animate]{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  [data-animate].in-view{opacity:1; transform:translateY(0);}
+  [data-animate="fade"]{transform:none;}
+
+  /* Divider */
+  .divider{display:block; width:100%; height:56px; color:var(--bg);}
+
+  @media (max-width:900px){
+    .hero-inner, .two-col, .founder-wrap, .contact-wrap, .donate-wrap{grid-template-columns:1fr;}
+    .hero-art{order:-1;}
+    .programs-grid{grid-template-columns:1fr 1fr;}
+    .impact-grid{grid-template-columns:1fr 1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    section{padding:64px 0;}
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background:var(--bg); flex-direction:column; align-items:flex-start;
+      padding:20px 24px; border-bottom:1px solid var(--border); display:none; gap:18px;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+    .programs-grid{grid-template-columns:1fr;}
+    .impact-grid{grid-template-columns:1fr;}
+    .amount-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
 </head>
 <body>
 
-<div id="preloader">
-    <span class="margin-bottom"><img src="images/loader.gif" alt=""/></span>
-</div>
+<nav class="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark"><img src="images/logo.jpg" alt="Twelfth Tee mascot"></span>
+      Twelfth Tee
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#evolution">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-donate" href="#donate">Donate</a></li>
+    </ul>
+  </div>
+</nav>
 
-<!--  HEADER -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <div data-animate>
+      <span class="eyebrow" style="background:rgba(212,160,23,0.2); color:var(--accent);">Youth Golf Nonprofit</span>
+      <h1>Twelfth Tee: Playing Today, <br>Leading Tomorrow</h1>
+      <p class="lead">We introduce and cultivate a love of golf in young children — building skill, character, and a connection to nature through fun, beginner-friendly programs.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#programs">Explore Our Programs</a>
+        <a class="btn btn-ghost" href="#donate">Donate Now</a>
+      </div>
+    </div>
+    <div class="hero-art" data-animate="fade">
+      <svg viewBox="0 0 320 320" width="320" height="320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="160" cy="160" r="150" fill="rgba(255,255,255,0.08)"/>
+        <circle cx="160" cy="150" r="70" fill="#FFFFFF"/>
+        <circle cx="140" cy="130" r="4" fill="#1B4332"/>
+        <circle cx="180" cy="130" r="4" fill="#1B4332"/>
+        <path d="M135 165 Q160 185 185 165" stroke="#1B4332" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="150" y="220" width="6" height="70" rx="3" fill="#D4A017"/>
+        <path d="M156 220 L200 235 L156 250 Z" fill="#E8871E"/>
+        <ellipse cx="160" cy="292" rx="60" ry="10" fill="rgba(0,0,0,0.15)"/>
+      </svg>
+    </div>
+  </div>
+</header>
 
-<header class="main-header clearfix">
+<section class="stats-strip" id="problem">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:40px;" data-animate>
+      <span class="eyebrow" style="background:rgba(212,160,23,0.2); color:var(--accent);">The Access Gap</span>
+      <h2 style="color:#fff;">Golf is growing — but too many kids never get a first swing</h2>
+      <p style="color:rgba(255,255,255,0.75);">Junior interest in golf keeps climbing nationally, yet many young children still lack an affordable, welcoming way to try the game for the first time.</p>
+    </div>
+    <div class="stats-grid" data-animate>
+      <div class="stat"><h3>3.1M</h3><p>Junior golfers nationwide</p></div>
+      <div class="stat"><h3>8.4%</h3><p>Annual growth in youth interest</p></div>
+      <div class="stat"><h3>1,600</h3><p>Golf facilities across the country</p></div>
+      <div class="stat"><h3>35%</h3><p>Rise in female participation</p></div>
+    </div>
+  </div>
+</section>
 
+<section id="evolution">
+  <div class="container two-col">
+    <div class="evolution-img" data-animate>
+      <img src="images/logo.jpg" alt="Twelfth Tee golf instruction with young children" loading="lazy">
+    </div>
+    <div data-animate>
+      <span class="eyebrow">Our Story</span>
+      <h2 style="color:var(--primary); font-size:clamp(1.6rem,2.6vw,2.2rem);">From a backyard putting green to a nonprofit</h2>
+      <p>Twelfth Tee is dedicated to introducing and cultivating a love of golf in young children, creating a fun and engaging environment for them to learn the basics of the game.</p>
+      <p>What began as informal lessons for neighborhood kids grew into a structured set of programs built around one idea: golf can teach integrity, respect, and perseverance just as well as it teaches a swing. Today Twelfth Tee runs beginner clinics, nature-based learning days, and adventure camps for young golfers of every background.</p>
+      <a class="btn btn-primary" href="#programs">See Our Programs</a>
+    </div>
+  </div>
+</section>
 
-    <section class="header-wrapper navgiation-wrapper">
-
-        <nav class="navbar navbar-default">
-
-            <div class="container">
-                <!-- Brand and toggle get grouped for better mobile display -->
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
-                            data-target=".navbar-collapse">
-                        <span class="sr-only">Toggle navigation</span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                    </button>
-                    <a class="logo" href="index.html"><img alt="" src="images/logo.png"></a>
-                </div>
-
-                <div class="collapse navbar-collapse">
-                    <ul class="nav navbar-nav navbar-right">
-                        <li><a class="btn btn-default btn-outline btn-circle top-donate-btn"
-                               href="index.html" title="Home">Home</a></li>
-                        <li><a href="about-us.html" title="About Us">About Us</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="donation.html">Donate</a></li>
-
-                    </ul>
-                </div><!-- /.navbar-collapse -->
-
-            </div><!-- /.container -->
-
-        </nav><!-- /.navbar -->
-
-    </section>
-
-</header> <!-- end main-header  -->
-
-<!--  HOME SLIDER BLOCK  -->
-
-<!-- slider start -->
-<div class="slider-wrap">
-    <div id="slider_1" class="owl-carousel owl-theme"><div class="item">
-            <img src="images/slider.jpg" alt="img">
-            <div class="slider-content text-center">
-                <div class="container" style="background-color: rgba(0,0,0, 0.5);">
-                    <h2 style="color: white;">Twelfth Tee: Playing </h2>
-                    <h1 style="color: white;">Today, Leading Tomorrow</h1>
-                </div><!-- /.slider-content -->
-            </div>
+<section class="impact-bg" id="programs">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="eyebrow">Our Programs</span>
+      <h2>Golf lessons that build more than a swing</h2>
+      <p>Twelfth Tee aims to inspire young golfers by delivering innovative and fun lessons that not only teach the fundamentals of golf but also instill important life values like integrity, respect, and perseverance.</p>
+    </div>
+    <div class="programs-grid" data-animate>
+      <div class="program-card">
+        <figure><img src="images/program-go-green.jpg" alt="Golf & Go Green Program" loading="lazy"></figure>
+        <div class="program-body">
+          <h3>Golf & Go Green Program</h3>
+          <p>An innovative program where children learn the basics of golf while participating in environmental stewardship activities, such as maintaining greens and understanding sustainability practices related to the sport.</p>
         </div>
-
-<div class="item">
-            <img src="images/slider.jpg" alt="img">
-            <div class="slider-content text-center">
-                <div class="container" style="background-color: rgba(0,0,0, 0.5);">
-                    <h2 style="color: white;">Twelfth Tee: Playing </h2>
-                    <h1 style="color: white;">Today, Leading Tomorrow</h1>
-                </div><!-- /.slider-content -->
-            </div>
+      </div>
+      <div class="program-card">
+        <figure><img src="images/program-nature-explorer.jpg" alt="Golf & Nature Explorer Program" loading="lazy"></figure>
+        <div class="program-body">
+          <h3>Golf & Nature Explorer Program</h3>
+          <p>Introduces children to golf while fostering environmental stewardship through engaging activities that combine basic golf lessons with exploring the natural habitats surrounding the golf course.</p>
         </div>
-
- </div>
-</div>
-<!-- slider end -->
-
-<!-- STATISTICS BLOCK -->
-
-<section class="no-padding">
-
-    <div class="container">
-
-        <div class="row">
-            <div class="col-md-12">
-                <div class="statistics-wrapper">
-                    <div class="statistics-box clearfix">
-                        <div class="col-md-3 col-sm-6 col-xs-12">
-                            <div class="statistics">
-                                <h4>Junior Golfers</h4>
-                                <p><i class="fa fa-long-arrow-up"></i><span class="rate">3.1</span> 
-                                <sup class="unit-record"> million </sup></p>
-                                <p>Growing Participation</p>
-                            </div>
-                        </div>                    
-                    
-                        <div class="col-md-3 col-sm-6 col-xs-12">
-                            <div class="statistics">
-                                <h4>Annual Growth</h4>
-                                <p><i class="fa fa-long-arrow-up"></i><span class="rate">8.4</span> 
-                                <sup class="unit-record"> % </sup></p>
-                                <p>Increasing Interest</p>
-                            </div>
-                        </div>                    
-                    
-                        <div class="col-md-3 col-sm-6 col-xs-12">
-                            <div class="statistics">
-                                <h4>Golf Facilities</h4>
-                                <p><i class="fa fa-long-arrow-up"></i><span class="rate">1600</span> 
-                                <sup class="unit-record"> facilities </sup></p>
-                                <p>More Access</p>
-                            </div>
-                        </div>                    
-                    
-                        <div class="col-md-3 col-sm-6 col-xs-12">
-                            <div class="statistics">
-                                <h4>Female Participation</h4>
-                                <p><i class="fa fa-long-arrow-up"></i><span class="rate">35</span> 
-                                <sup class="unit-record"> % </sup></p>
-                                <p>Inclusivity Rise</p>
-                            </div>
-                        </div>                    
-                    </div>
-                </div>
-            </div>
-
-        </div> <!--  end .row  -->
-
-    </div> <!--  end .container  -->
-
-</section> <!-- end statistics section -->
-
-<!-- HOW WE WORK-->
-
-<section class="section-content-block section-how-we-work">
-
-    <div class="container wow fadeInUp">
-
-        <div class="row">
-
-            <div class="col-md-12 col-sm-12 text-center">
-                <h2 class="section-heading">Our Services</h2>
-                <p class="section-subheading">
-                    Twelfth Tee aims to inspire young golfers by delivering innovative and fun lessons that not only teach the fundamentals of golf but also instill important life values like integrity, respect, and perseverance.
-                </p>
-            </div> <!-- end .col-sm-10  -->
-
-        </div> <!--  end .row  -->
-
-        
-         <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/mission1.jpg" alt="Golf & Go Green Program">
-                    <h3>Golf & Go Green Program</h3>
-                </div>
-
-        </div> <!--  end col-md-3  -->
-
-        
-         <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/mission2.jpg" alt="Golf & Nature Explorer Program">
-                    <h3>Golf & Nature Explorer Program</h3>
-                </div>
-
-        </div> <!--  end col-md-3  -->
-
-        
-         <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/mission3.jpg" alt="Golf Adventure Camp">
-                    <h3>Golf Adventure Camp</h3>
-                </div>
-
-        </div> <!--  end col-md-3  -->
-
-         <!-- end row  -->
-
-    </div> <!--  end .container  -->
-
-</section> <!--  end .section-how-we-work -->
-
-
-<!--  ABOUT SECTION  -->
-
-<section class="section-content-block take-section section-secondary-bg">
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="take-action">
-
-                <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12">
-
-                    <div class="action-text">
-                        <h2 class="section-heading-inline">Who Are We</h2>
-                        <p>Twelfth Tee is dedicated to introducing and cultivating a love of golf in young children, creating a fun and engaging environment for them to learn the basics of the game.</p>
-
-                        <a class="btn btn-default action-button" href="about-us.html">Learn More</a>
-
-                    </div> <!--  end .Action-text  -->
-
-                </div>
-                <div class="col-md-6 col-sm-12 hidden-xs">
-
-                    <figure class="about-us-img">
-                        <img src="images/about_us.jpg" alt="About_image"/>
-                    </figure> <!-- end .About-img  -->
-
-                </div>
-
-            </div> <!-- end .take-action -->
-
+      </div>
+      <div class="program-card">
+        <figure><img src="images/gallery3.jpg" alt="Golf Adventure Camp" loading="lazy"></figure>
+        <div class="program-body">
+          <h3>Golf Adventure Camp</h3>
+          <p>An immersive camp experience where children explore golf-themed activities that develop their skills through interactive mini-golf courses, storytelling, and teamwork challenges.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    </div> <!-- end .container  -->
+<section id="impact">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="eyebrow">Take Action</span>
+      <h2>Join us in making a difference</h2>
+      <p>Together, we can put more junior clubs in more small hands. Here's how our community keeps Twelfth Tee growing.</p>
+    </div>
+    <div class="impact-grid" data-animate>
+      <div class="impact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h4>Fundraising</h4>
+        <p>Support equipment, greens fees, and camp scholarships for kids who couldn't otherwise join.</p>
+      </div>
+      <div class="impact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c0-4 4-6 9-6s9 2 9 6M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>
+        <h4>Advocacy</h4>
+        <p>Champion access to golf facilities and youth tee times in under-served communities.</p>
+      </div>
+      <div class="impact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <h4>Volunteer Coaching</h4>
+        <p>Bring your swing know-how to a Saturday clinic and mentor a first-time junior golfer.</p>
+      </div>
+      <div class="impact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21c0-4.4-3.6-8-8-8s-8 3.6-8 8M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+        <h4>Community Outreach</h4>
+        <p>Partner with local schools and parks departments to bring Twelfth Tee programs to more neighborhoods.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-</section> <!-- end .take-action  -->
+<section class="impact-bg" id="founder">
+  <div class="container founder-wrap">
+    <div class="founder-photo" data-animate id="founderPhoto">
+      <svg id="founderFallback" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="#1B4332"/>
+        <circle cx="100" cy="80" r="38" fill="#D4A017"/>
+        <path d="M40 190c0-38 27-64 60-64s60 26 60 64Z" fill="#2D6A4F"/>
+      </svg>
+      <img id="founderImg" src="images/founder.png" alt="Vivienne Zhai, Founder of Twelfth Tee" loading="lazy" style="display:none;">
+    </div>
+    <div data-animate>
+      <span class="eyebrow">Our Founder</span>
+      <h2 style="color:var(--primary); font-size:clamp(1.6rem,2.6vw,2.2rem);">Vivienne Zhai</h2>
+      <p class="founder-role">Founder & CEO, Twelfth Tee</p>
+      <p>Vivienne started Twelfth Tee to share her own love of golf with kids who might never otherwise pick up a club. As a student exploring her path forward, she built Twelfth Tee's programs around a simple belief: the lessons golf teaches — patience, honesty, resilience — matter just as much as the swing itself.</p>
+      <p>Today she leads Twelfth Tee's program design, partnerships, and community outreach, working to bring beginner-friendly golf to more young players every season.</p>
+    </div>
+  </div>
+</section>
 
-<!--TAKE ACTION-->
-<section class="section-content-block section-how-we-work">
+<section id="contact">
+  <div class="container contact-wrap">
+    <div data-animate>
+      <span class="eyebrow">Get In Touch</span>
+      <h2 style="color:var(--primary); font-size:clamp(1.6rem,2.6vw,2.2rem);">Contact Twelfth Tee</h2>
+      <p>Have a question about our programs, a partnership idea, or want to get your child on the greens? Send us a message.</p>
+      <ul class="contact-info-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+          <a href="mailto:xiguatt@gmail.com">xiguatt@gmail.com</a>
+        </li>
+      </ul>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input type="text" id="cf-name" name="name" required>
+      </div>
+      <div class="field">
+        <label for="cf-email">Email</label>
+        <input type="email" id="cf-email" name="email" required>
+      </div>
+      <div class="field">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+      <p class="form-note">This form doesn't send data anywhere yet — it's a placeholder for the live site.</p>
+    </form>
+  </div>
+</section>
 
-    <div class="container wow fadeInUp">
-
-        <div class="row">
-
-            <div class="col-md-12 col-sm-12 text-center">
-                <h2 class="section-heading">Take Action</h2>
-                <p class="section-subheading">
-                    JOIN US IN MAKING A DIFFERENCE. TOGETHER, WE CAN TACKLE GLOBAL CHALLENGES AND CREATE A BETTER
-                    FUTURE.
-                </p>
-            </div> <!-- end .col-sm-10  -->
-
-        </div> <!--  end .row  -->
-
-        <div class="row wow fadeInUp">
-
-            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/fundraising.png" alt="Fundraising">
-                    <h3>Fundraising</h3>
-                    <a class="fa fa-arrow-right"></a>
-                </div>
-
-            </div> <!--  end col-md-3  -->
-
-            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/advocacy.png" alt="Advocacy">
-                    <h3>Advocacy</h3>
-                    <a class="fa fa-arrow-right"></a>
-
-                </div>
-
-
-            </div> <!--  end col-md-3  -->
-
-            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/volunteer recruitment.png" alt="Volunteer Recruitment">
-                    <h3>Volunteer Recruitment</h3>
-                    <a class="fa fa-arrow-right"></a>
-
-                </div>
-
-            </div> <!--  end col-md-3  -->
-
-            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/community outreach.png" alt="Community Outreach">
-                    <h3>Community Outreach</h3>
-                    <a class="fa fa-arrow-right"></a>
-
-                </div>
-
-
-            </div> <!--  end col-md-3  -->
-
-            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/program implementation.png" alt="Program Implementation">
-                    <h3>Program Implementation</h3>
-                    <a class="fa fa-arrow-right"></a>
-
-                </div>
-
-            </div> <!--  end col-md-3  -->
-
-            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-
-                <div class="service-block-bg xs-margin">
-
-                    <img src="images/monitoring and evaluation.png" alt="Monitoring and Evaluation">
-                    <h3>Monitoring and Evaluation</h3>
-                    <a class="fa fa-arrow-right"></a>
-
-                </div>
-
-            </div> <!--  end col-md-3  -->
-
-        </div> <!-- end row  -->
-
-    </div> <!--  end .container  -->
-
-</section> <!--  end .section-how-we-work -->
-
-<!-- TEAM SECTION -->
-
-<section class="section-content-block section-our-team">
-
-    <div class="container wow fadeInUp">
-
-        <div class="row section-heading-wrapper">
-
-            <div class="col-md-12 col-sm-12 text-center">
-                <h2 class="section-heading">Our Experts</h2>
-                <p class="section-subheading">
-                    MEET OUR MEMBERS
-                </p>
-            </div> <!-- end .col-sm-10  -->
-
-        </div> <!-- end .row  -->
-
-        
-        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-            <div class="team-layout-2 xs-margin">
-                <figure class="team-member-2">
-                   
-                        <img src="images/member0.png" alt="Vivienne"/>
-            
-                </figure>
-                <h3  style="text-align: center;">Vivienne</h3>
-                <h4 style="text-align: center;">CEO</h4>
-            </div>
+<section class="donate-section" id="donate">
+  <div class="container">
+    <div class="donate-wrap">
+      <div data-animate>
+        <svg viewBox="0 0 200 200" width="220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="90" fill="rgba(255,255,255,0.06)"/>
+          <circle cx="100" cy="100" r="55" fill="#D4A017"/>
+          <path d="M100 70v60M78 92h44" stroke="#1B4332" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div data-animate>
+        <span class="eyebrow" style="background:rgba(212,160,23,0.2); color:var(--accent);">Support Our Work</span>
+        <h2>Help a young golfer take their first swing</h2>
+        <p style="color:rgba(255,255,255,0.8); max-width:480px;">Every donation goes toward junior clubs, greens fees, and scholarships for kids joining Twelfth Tee programs.</p>
+        <div class="amount-grid" id="amountGrid">
+          <button type="button" class="amount-btn" data-amount="25">$25</button>
+          <button type="button" class="amount-btn" data-amount="50">$50</button>
+          <button type="button" class="amount-btn" data-amount="100">$100</button>
+          <button type="button" class="amount-btn" data-amount="custom">Other</button>
         </div>
-        <!-- end .row  -->
-
-    </div> <!-- end .container  -->
-
-</section> <!--  end .section-our-team -->
-
-
-<!--&lt;!&ndash;  EVENT SECTION  &ndash;&gt;-->
-
-<!--<section class="section-content-block event-section-1 section-secondary-bg">-->
-
-<!--    <div class="container wow fadeInUp">-->
-
-<!--        <div class="row section-heading-wrapper">-->
-
-<!--            <div class="col-md-12 col-sm-12 text-center">-->
-<!--                <h2 class="section-heading">Upcoming Events</h2>-->
-<!--                <p class="section-subheading">-->
-<!--                    DISCOVER AND STAY TUNED FOR OUR UPCOMING EVENTS! </p>-->
-<!--            </div> &lt;!&ndash; end .col-sm-10  &ndash;&gt;-->
-
-<!--        </div> &lt;!&ndash; end .row  &ndash;&gt;-->
-
-<!--        <div class="row" id="events"></div> &lt;!&ndash; end .row  &ndash;&gt;-->
-
-
-<!--        &lt;!&ndash;        <div class="row">&ndash;&gt;-->
-<!--        &lt;!&ndash;            <div class="col-sm-12 col-md-4 col-md-offset-4 text-center">&ndash;&gt;-->
-<!--        &lt;!&ndash;                <a href="#" class="btn btn-load-more">- Load All Events -</a>&ndash;&gt;-->
-<!--        &lt;!&ndash;            </div>&ndash;&gt;-->
-<!--        &lt;!&ndash;        </div> &lt;!&ndash; end .row  &ndash;&gt;&ndash;&gt;-->
-
-
-<!--    </div> &lt;!&ndash; end .container  &ndash;&gt;-->
-
-<!--</section> &lt;!&ndash; end .event-section-1  &ndash;&gt;-->
-
-<!-- HOME DONATION -->
-
-<section class="section-contact-block section-donate-now">
-    <div class="container wow fadeInUp">
-
-        <div class="row section-heading-wrapper">
-
-            <div class="col-md-12 col-sm-12 text-center">
-                <h2 class="section-heading section-heading-alt">Support Our Work</h2>
-                <p class="section-subheading section-subheading-alt">
-                    YOU CAN JOIN WITH US BY DONATION AND ENCOURAGE OUR REAL HEROS TO SUPPORT THOSE IN NEED.
-                </p>
-            </div> <!-- end .col-sm-10  -->
-
-        </div> <!-- end .row  -->
-
-        <!--        <div class="row">-->
-
-        <!--            <div class="col-md-12">-->
-
-        <!--                <ul class="text-center donation">-->
-        <!--                    <li>-->
-        <!--                        <a href="#">$10</a>-->
-        <!--                    </li>-->
-        <!--                    <li>-->
-        <!--                        <a href="#">$20</a>-->
-        <!--                    </li>-->
-        <!--                    <li>-->
-        <!--                        <a href="#" class="selected_amount">$50</a>-->
-        <!--                    </li>-->
-        <!--                    <li>-->
-        <!--                        <a href="#">$100</a>-->
-        <!--                    </li>-->
-        <!--                    <li>-->
-        <!--                        <a href="#">$500</a>-->
-        <!--                    </li>-->
-        <!--                    <li>-->
-        <!--                        <a href="#">Other</a>-->
-        <!--                    </li>-->
-        <!--                </ul>-->
-
-        <!--            </div>-->
-
-        <!--        </div>-->
-
-        <div class="row">
-            <div class="col-sm-12 col-md-4 col-md-offset-4 text-center">
-                <a class="btn top-donate-btn-2" href="donation.html" title="Donate Now">Donate Now</a>
-            </div>
-        </div> <!-- end .row  -->
-
-    </div> <!-- end .container  -->
-
-</section>    <!-- end .donation section  -->
-
-
-<!--&lt;!&ndash;  BLOG SECTION  &ndash;&gt;-->
-
-<!--<section class="section-content-block section-secondary">-->
-
-<!--    <div class="container">-->
-
-<!--        <div class="row section-heading-wrapper">-->
-<!--            <div class="col-md-12 col-sm-12 text-center">-->
-<!--                <h2 class="section-heading">Latest News</h2>-->
-<!--                <p class="section-subheading">-->
-<!--                    INCREASING IN RISK OF CLIMATE CHANGE BY DEFORESTATION, REDUCING WILDLIFE HABITAT AND GROWING-->
-<!--                    INDUSTRIES.-->
-<!--                </p>-->
-<!--            </div> &lt;!&ndash; end .col-sm-10  &ndash;&gt;-->
-<!--        </div> &lt;!&ndash;  end .row  &ndash;&gt;-->
-
-<!--        <div class="row">-->
-
-<!--            <div id="latest_news">-->
-
-<!--                <div class="latest-news">-->
-<!--                    <div class="latest-thumbnail">-->
-<!--                        <a href="#">-->
-<!--                            <img src="images/blog-1.jpg" alt="">-->
-<!--                        </a>-->
-<!--                    </div>-->
-<!--                    <h4 class="latest-title">-->
-<!--                        <a href="#">Changing Landscapes and Wildlife Communities</a>-->
-<!--                    </h4>-->
-<!--                    <p>Landscapes and wildlife habitat are changing by cutting down the trees, overpopulation,-->
-<!--                        increasing big coal and gas.</p>-->
-<!--                    <div class="latest-details">-->
-<!--                        <a class="author" href="#"><i class="fa fa-pencil-square-o"></i> Gold Smith</a>-->
-<!--                        <a class="comments" href="#"> <i class="fa fa-comments-o"></i> 2 comments</a>-->
-<!--                    </div>-->
-<!--                </div> &lt;!&ndash; end latest  &ndash;&gt;-->
-
-<!--                <div class="latest-news">-->
-<!--                    <div class="latest-thumbnail">-->
-<!--                        <a href="#">-->
-<!--                            <img src="images/blog-2.jpg" alt="">-->
-<!--                        </a>-->
-<!--                    </div>-->
-<!--                    <h4 class="latest-title">-->
-<!--                        <a href="#">Increasing Risk of Droughts, Storms and Floods</a>-->
-<!--                    </h4>-->
-<!--                    <p>Storms, droughts and floods and other natural disaster are oftenly increasing by global warming-->
-<!--                        around the globe.</p>-->
-<!--                    <div class="latest-details">-->
-<!--                        <a class="author" href="#"><i class="fa fa-pencil-square-o"></i> Gold Smith</a>-->
-<!--                        <a class="comments" href="#"> <i class="fa fa-comments-o"></i> 2 comments</a>-->
-<!--                    </div>-->
-<!--                </div> &lt;!&ndash; end latest  &ndash;&gt;-->
-
-<!--            </div>-->
-
-<!--        </div> &lt;!&ndash;  end .row  &ndash;&gt;-->
-
-<!--    </div> &lt;!&ndash;  end .container  &ndash;&gt;-->
-
-<!--</section> &lt;!&ndash;  end .news section  &ndash;&gt;-->
-
-
-<!-- FOOTER  -->
+        <div class="custom-amount" id="customAmountWrap" style="display:none;">
+          <span>$</span>
+          <input type="number" min="1" id="customAmountInput" placeholder="Enter amount">
+        </div>
+        <button class="btn btn-donate" id="donateContinueBtn">Continue</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
-    <!-- FOOTER WIDGET AREA -->
+  <div class="container">
+    <div class="footer-top">
+      <a class="footer-brand" href="#home">
+        <span class="footer-brand-mark"><img src="images/logo.jpg" alt="Twelfth Tee mascot"></span>
+        Twelfth Tee
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#evolution">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#donate">Donate</a></li>
+        </ul>
+      </nav>
+      <div class="footer-email">
+        <a href="mailto:xiguatt@gmail.com">xiguatt@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="year"></span> Twelfth Tee. All rights reserved.
+    </div>
+  </div>
+</footer>
 
-    <section class="section-content-block footer-widget-area-bg">
+<div class="toast" id="toast"></div>
 
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="footer-widget-area footer-about">
+<div class="modal-overlay" id="donateModal">
+  <div class="modal-card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+    <h3>Thank you!</h3>
+    <p id="modalMessage" style="color:var(--muted);">Your donation is on its way to the greens.</p>
+    <button class="btn btn-primary modal-close" id="modalCloseBtn">Close</button>
+  </div>
+</div>
 
-                        <div class="row">
+<script>
+(function(){
+  'use strict';
 
-                            <div class="footer-widget-area">
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-                                <div class="col-md-3">
-                                    <div class="footer-logo">
-                                        <img src="images/logo-footer.png" alt="Logo" width="205">
-                                    </div>
-                                    <h3>Twelfth_Tee</h3>
-                                </div>
+  /* Smooth scroll polyfill / fallback for older browsers */
+  function smoothScrollTo(targetEl){
+    if('scrollBehavior' in document.documentElement.style){
+      targetEl.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    var startY = window.pageYOffset;
+    var targetY = targetEl.getBoundingClientRect().top + startY - 70;
+    var duration = 500;
+    var startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      var ease = progress < 0.5 ? 2*progress*progress : -1+(4-2*progress)*progress;
+      window.scrollTo(0, startY + (targetY - startY) * ease);
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
 
-                                <div class="col-md-9">
-                                    <div class="contact-info footer-content">
-                                        <p>Twelfth Tee aims to inspire young golfers by delivering innovative and fun lessons that not only teach the fundamentals of golf but also instill important life values like integrity, respect, and perseverance.</p>
-                                        <!--                                        <a href="">Read More</a>-->
-                                    </div>
-                                </div>
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if(!target) return;
+      e.preventDefault();
+      smoothScrollTo(target);
+      var navLinks = document.getElementById('navLinks');
+      if(navLinks.classList.contains('open')) navLinks.classList.remove('open');
+    });
+  });
 
-                            </div> <!-- end .footer-widget-area  -->
+  /* Mobile nav toggle */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
 
-                        </div>  <!--  end .row  -->
+  /* Scroll animations */
+  var animated = document.querySelectorAll('[data-animate]');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    animated.forEach(function(el){ io.observe(el); });
+  } else {
+    animated.forEach(function(el){ el.classList.add('in-view'); });
+  }
 
-                    </div>
+  /* Founder image runtime check */
+  var founderImg = document.getElementById('founderImg');
+  var founderFallback = document.getElementById('founderFallback');
+  var testImg = new Image();
+  testImg.onload = function(){
+    founderImg.style.display = 'block';
+    founderFallback.style.display = 'none';
+  };
+  testImg.onerror = function(){
+    founderImg.style.display = 'none';
+    founderFallback.style.display = 'block';
+  };
+  testImg.src = founderImg.getAttribute('src');
 
-                </div>
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
 
-            </div>
+  /* Contact form fake submit */
+  var contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!contactForm.checkValidity()){
+      contactForm.reportValidity();
+      return;
+    }
+    showToast('Thanks! Your message has been received — we\'ll reply by email soon.');
+    contactForm.reset();
+  });
 
-            <div class="row">
+  /* Donate amount selector */
+  var amountButtons = document.querySelectorAll('.amount-btn');
+  var customWrap = document.getElementById('customAmountWrap');
+  var customInput = document.getElementById('customAmountInput');
+  var selectedAmount = null;
 
-                <!--                <div class="col-md-6 col-sm-6 col-xs-12">-->
+  amountButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      amountButtons.forEach(function(b){ b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      var amount = btn.getAttribute('data-amount');
+      if(amount === 'custom'){
+        customWrap.style.display = 'flex';
+        selectedAmount = null;
+        customInput.focus();
+      } else {
+        customWrap.style.display = 'none';
+        selectedAmount = amount;
+      }
+    });
+  });
 
-                <!--                    <div class="footer-widget-area newsletter-footer">-->
-
-                <!--                        <div class="row">-->
-
-                <!--                            <div class="col-sm-12">-->
-
-                <!--                                <h3>Newsletter</h3>-->
-                <!--                                <p>Signup for regular newsletter and stay upto date with our latest news and updates</p>-->
-                <!--                            </div>-->
-
-                <!--                            <div class="col-sm-12">-->
-
-                <!--                                <form id="mc-form" class="mc-form fix" action="#">-->
-                <!--                                    <div class="newsletter-form">-->
-                <!--                                        <input id="mc-email" name="EMAIL" placeholder="Email Address..." type="email">-->
-                <!--                                        <button id="mc-submit" type="submit">-->
-                <!--                                            <i class="fa fa-paper-plane" aria-hidden="true"></i>-->
-                <!--                                        </button>-->
-                <!--                                    </div>-->
-                <!--                                </form>-->
-
-                <!--                                <div class="mailchimp-alerts text-centre fix">-->
-                <!--                                    <div class="mailchimp-submitting"></div>-->
-                <!--                                    <div class="mailchimp-success"></div>-->
-                <!--                                    <div class="mailchimp-error"></div>-->
-                <!--                                </div>-->
-
-                <!--                            </div> &lt;!&ndash; end .col-sm-12  &ndash;&gt;-->
-
-                <!--                        </div> &lt;!&ndash; row  &ndash;&gt;-->
-
-                <!--                    </div> &lt;!&ndash; end .footer-widget-area  &ndash;&gt;-->
-
-                <!--                </div> &lt;!&ndash; end .col-md-6  &ndash;&gt;-->
-
-
-                <div class="col-md-6 col-sm-6 col-xs-12">
-
-                    <div class="footer-widget-area">
-
-                        <!--                        <h3>Twelfth Tee aims to inspire young golfers by delivering innovative and fun lessons that not only teach the fundamentals of golf but also instill important life values like integrity, respect, and perseverance.</h3>-->
-
-                        <div class="contact-info divider-line">
-
-                            <div class="contact-heading">Address :</div>
-
-                            <div class="contact-details">
-                                920 Roosevelt Suite 200, Irvine, CA 92620
-                            </div>
-
-                        </div>
-
-                        <div class="contact-info divider-line">
-
-                            <div class="contact-heading">Phone :</div>
-                            <div class="contact-details">
-                                <!--                                (+1)755-650-5212 <br/>(+1)755-065-1252-->
-                                 (949) 236-7896
-                            </div>
-
-                        </div>
-
-                        <div class="contact-info">
-
-                            <div class="contact-heading">Email :</div>
-
-                            <div class="contact-details color-primary">
-                                <a href="mailto:info@example.com">hello@codingmind.com</a>
-                            </div>
-
-                        </div>
-
-                    </div> <!-- end .footer-widget-area  -->
-
-                </div> <!-- end .col-md-4  -->
-
-            </div> <!-- end .row  -->
-
-        </div> <!-- end .container  -->
-
-    </section> <!--  end .footer-widget-area-bg -->
-
-    <!--FOOTER CONTENT  -->
-
-    <section class="footer-section">
-        <div class="container">
-            <div class="row">
-
-                <div class="col-md-6 col-sm-12">
-                    <div class="footer-nav">
-                        <nav>
-                            <ul>
-                                <li><a class="" href="index.html" title="Home">Home</a></li>
-                                <li><a href="about-us.html" title="About Us">About Us</a></li>
-                                <li><a href="contact.html">Contact</a></li>
-                                <li><a href="donation.html">Donate</a></li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div> <!-- end .col-md-6  -->
-
-            </div> <!-- end .row  -->
-        </div> <!-- end .container  -->
-    </section>  <!--  end .footer-area -->
-</footer> <!--  end of footer -->
-
-<!-- Back To Top Button  -->
-
-<a id="backTop">Back To Top</a>
-
-<script src="js/jquery.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/wow.min.js"></script>
-<script src="js/jquery.backTop.min.js "></script>
-<script src="js/waypoints.min.js"></script>
-<script src="js/waypoints-sticky.min.js"></script>
-<script src="js/owl.carousel.min.js"></script>
-<script src="js/jquery.stellar.min.js"></script>
-<script src="js/jquery.counterup.min.js"></script>
-<script src="js/venobox.min.js"></script>
-<script src="js/custom-scripts.js"></script>
+  var donateModal = document.getElementById('donateModal');
+  var modalMessage = document.getElementById('modalMessage');
+  document.getElementById('donateContinueBtn').addEventListener('click', function(){
+    var amount = selectedAmount;
+    if(!amount && customInput.value) amount = customInput.value;
+    if(!amount || Number(amount) <= 0){
+      showToast('Please choose or enter a donation amount first.');
+      return;
+    }
+    modalMessage.textContent = 'Your $' + amount + ' donation is on its way to the greens. This is a demo flow — no payment was processed.';
+    donateModal.classList.add('show');
+  });
+  document.getElementById('modalCloseBtn').addEventListener('click', function(){
+    donateModal.classList.remove('show');
+  });
+  donateModal.addEventListener('click', function(e){
+    if(e.target === donateModal) donateModal.classList.remove('show');
+  });
+})();
+</script>
 </body>
-
 </html>
